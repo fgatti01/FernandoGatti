@@ -2,11 +2,30 @@
 
 A sophisticated multi-agent system for vectorbtpro that uses specialized AI agents to help with trading strategy development, backtesting, optimization, and analysis.
 
+## 🎨 Web Interface Available!
+
+**NEW:** Beautiful web interface built with Next.js, shadcn/ui, and Tailwind CSS v3!
+
+```bash
+# Quick start the web interface
+./start_web.sh
+
+# Or manually:
+# Terminal 1: cd backend && python main.py
+# Terminal 2: cd frontend && npm run dev
+# Open http://localhost:3000
+```
+
+See [WEB_README.md](WEB_README.md) for complete web interface documentation.
+
 ## Overview
 
 This system consists of:
 - **7 Specialist Agents** - Each expert in a specific domain of vectorbtpro
 - **1 Master Coordinator** - Delegates tasks and synthesizes results
+- **Web Interface** - Beautiful UI for interacting with agents (NEW!)
+- **CLI Interface** - Interactive command-line interface
+- **Python API** - Programmatic access
 
 The Master Agent intelligently routes requests to the appropriate specialist agents, coordinates multi-step workflows, and provides comprehensive summaries.
 
@@ -156,9 +175,37 @@ echo "ANTHROPIC_API_KEY=your_api_key_here" > .env
 
 ## Usage
 
-### Interactive CLI (Recommended)
+### Web Interface (Recommended) 🌐
 
-The easiest way to use the system is through the interactive CLI:
+The easiest way to use the system is through the beautiful web interface:
+
+```bash
+# Quick start (runs both backend and frontend)
+./start_web.sh
+
+# Or start manually:
+# Terminal 1 - Backend:
+cd backend && python main.py
+
+# Terminal 2 - Frontend:
+cd frontend && npm install && npm run dev
+
+# Open browser to http://localhost:3000
+```
+
+**Features:**
+- Modern dashboard with real-time stats
+- Visual agent cards showing capabilities
+- Task submission with examples
+- Beautiful results display
+- Task history tracking
+- Dark mode by default
+
+See [WEB_README.md](WEB_README.md) for detailed web interface documentation.
+
+### Interactive CLI
+
+Command-line interface for terminal users:
 
 ```bash
 python examples/interactive_cli.py
@@ -330,7 +377,7 @@ class MyCustomAgent(BaseAgent):
 
 ```
 FernandoGatti/
-├── agents/
+├── agents/                     # Agent system
 │   ├── __init__.py
 │   ├── base_agent.py           # Base agent class
 │   ├── master_agent.py         # Master coordinator
@@ -341,24 +388,51 @@ FernandoGatti/
 │   ├── optimization_agent.py   # Optimization specialist
 │   ├── visualization_agent.py  # Visualization specialist
 │   └── risk_agent.py           # Risk specialist
-├── utils/
+├── utils/                      # Utilities
 │   ├── __init__.py
 │   └── message_types.py        # Message types for communication
-├── examples/
+├── examples/                   # CLI examples
 │   ├── basic_usage.py          # Basic examples
-│   └── interactive_cli.py      # Interactive CLI
-├── requirements.txt            # Dependencies
-└── README.md                   # This file
+│   ├── interactive_cli.py      # Interactive CLI
+│   └── test_setup.py           # Setup verification
+├── backend/                    # FastAPI backend (NEW!)
+│   ├── main.py                 # API server
+│   └── requirements.txt        # Backend dependencies
+├── frontend/                   # Next.js frontend (NEW!)
+│   ├── app/                    # Next.js app directory
+│   │   ├── globals.css         # Tailwind + theme
+│   │   ├── layout.tsx          # Root layout
+│   │   └── page.tsx            # Main dashboard
+│   ├── components/             # React components
+│   │   ├── ui/                 # shadcn/ui components
+│   │   ├── agent-card.tsx      # Agent display
+│   │   ├── task-form.tsx       # Task submission
+│   │   ├── result-display.tsx  # Results view
+│   │   └── stats-card.tsx      # Statistics
+│   ├── lib/                    # Utilities
+│   ├── package.json            # Frontend dependencies
+│   └── tailwind.config.ts      # Tailwind config
+├── requirements.txt            # Core dependencies
+├── start_web.sh                # Web interface launcher
+├── README.md                   # This file
+└── WEB_README.md               # Web interface docs
 ```
 
 ## Requirements
 
+### Core System
 - Python 3.8+
 - vectorbtpro >= 1.0.0
 - anthropic >= 0.18.0
 - rich >= 13.0.0
 - pydantic >= 2.0.0
 - python-dotenv >= 1.0.0
+
+### Web Interface (Optional)
+- Node.js 18+ (for frontend)
+- FastAPI (for backend API)
+- Next.js 14 (frontend framework)
+- See `backend/requirements.txt` and `frontend/package.json` for details
 
 ## Tips for Best Results
 
