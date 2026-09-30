@@ -505,7 +505,7 @@ Contributions are welcome! Areas for improvement:
 
 ## License
 
-MIT License - see LICENSE file for details
+No license has been set for this repository yet.
 
 ## Support
 
