@@ -2,6 +2,8 @@
 
 A sophisticated multi-agent system for vectorbtpro that uses specialized AI agents to help with trading strategy development, backtesting, optimization, and analysis.
 
+> **Status:** personal research project. Not investment advice and not production software.
+
 ## 🎨 Web Interface Available!
 
 **NEW:** Beautiful web interface built with Next.js, shadcn/ui, and Tailwind CSS v3!
